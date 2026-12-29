@@ -318,7 +318,7 @@ const SONGS={
  boss:{bpm:168,roots:[40,41,40,46],wave:'sawtooth',lead:[
   64,64,76,64,75,64,71,0, 65,65,77,65,76,65,72,0, 64,67,70,73,76,73,70,67, 70,0,69,0,65,0,64,63]}};
 function sequencer(){if(!AC||AC.state!=='running')return;
- const want=cineOpen?'':mode==='menu'?'lobby':mode==='end'?'':G&&G.boss?'boss':'game';
+ const want=cineOpen||document.getElementById('ytw')?'':mode==='menu'?'lobby':mode==='end'?'':G&&G.boss?'boss':'game';
  if(want!==song){song=want;step=0;nextT=AC.currentTime+.08}
  if(!song)return;const s=SONGS[song],len=30/s.bpm,soft=mode==='pause'||mode==='level'?.4:1;
  if(nextT<AC.currentTime)nextT=AC.currentTime+.05;
