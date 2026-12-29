@@ -797,7 +797,7 @@ function reward(win){syncSeason();const coins=win?150+Math.floor(G.kills/6):0,xp
  const T=S.stats=S.stats||{};T.games=(T.games||0)+1;T.wins=(T.wins||0)+(win?1:0);T.kills=(T.kills||0)+G.kills;T.time=(T.time||0)+G.t;T.bestTime=Math.max(T.bestTime||0,G.t);T.bestKills=Math.max(T.bestKills||0,G.kills);T.bestLv=Math.max(T.bestLv||0,G.lv);T.use=T.use||{};T.use[S.skin]=(T.use[S.skin]||0)+1;save();return{coins,xp}}
 function menu(){mode='menu';G=null;keys={};joy=null;ov.hidden=true;$('lb').hidden=false;lobby()}
 function levelUp(){mode='level';const maxed=G.lv>=100;
- show('<div class="lvrays"></div><div class="lvhead"><small>'+(maxed?'¡Nivel máximo!':'¡Subiste de nivel!')+'</small><h1>Nivel '+G.lv+(maxed?' / 100':'')+'</h1><p>'+(maxed?'Elige una mejora élite':'Elige una mejora')+'</p></div><div class="upgrid"></div>');box.className='lvbox';
+ show('<div class="lvrays"></div><div class="lvhead"><small>'+(maxed?'¡Nivel máximo!':'¡Subiste de nivel!')+'</small><h1>Nivel '+G.lv+(maxed?' / 100':'')+'</h1><p>'+(maxed?'Elige una mejora élite':'Elige una mejora')+(maxed?'':' · ⚔️ Daño +2')+'</p></div><div class="upgrid"></div>');box.className='lvbox';
  const ready=performance.now()+400,grid=box.querySelector('.upgrid'),picks=G.picks||(G.picks={});
  const KIND={ataque:'#ff5a4a',botín:'#ffc52e',agilidad:'#3fc8ff',vida:'#45d86a',élite:'#e23b3b'};
  const pool=UPS.filter(u=>(u[3]||1)<=G.lv);
@@ -891,7 +891,7 @@ function update(dt){const p=G.p,u=G.up;G.t+=dt;p.inv-=dt;G.warn-=dt;fx(dt);
  G.fx=G.fx.filter(f=>(f.t-=dt,f.y-=20*dt,f.t>0));
  if(G.win>0){G.sh=[];for(const e of G.en)burst(e.x,e.y,10,'#fff',90,.4);G.en=[];return}
  if(p.hp<=0)return end(false);
- if(G.xp>=G.need){if(G.lv>=100){G.xp=G.need-0.01}else{G.xp-=G.need;G.lv++;G.need=Math.round(G.need*(G.lv>50?1.12:1.2)+2);G.ring=.6;sfx('level');burst(p.x,p.y,30,'#ffd23f',150,.6);levelUp()}}}
+ if(G.xp>=G.need){if(G.lv>=100){G.xp=G.need-0.01}else{G.xp-=G.need;G.lv++;G.up.dmg+=2;G.need=Math.round(G.need*(G.lv>50?1.12:1.2)+2);G.ring=.6;sfx('level');burst(p.x,p.y,30,'#ffd23f',150,.6);levelUp()}}}
 function sprite(k,wx,wy,frame,face,flash,sx=1,sy=1,rot=0,sc=1){const s=SPR[k],i=img[k];x.save();x.translate(Math.round(wx),Math.round(wy));
  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,(s.r?(s.h-8)/s.r:s.h)*.42,(s.r?(s.w-8)/s.r:s.w)*.32,4,0,0,7);x.fill();
  const foot=(s.r?(s.h-8)/s.r:s.h)*.45;x.translate(0,foot);x.rotate(rot);x.scale(face*sx*sc*(s.s||1),sy*sc*(s.s||1));x.translate(0,-foot*(s.r||1));if(flash)x.filter='brightness(1.6)';if(i.complete)x.drawImage(i,frame*s.w,0,s.w,s.h,-s.w/2,-s.h/2,s.w,s.h);x.restore()}
