@@ -43,7 +43,37 @@ button small{display:block;font-weight:normal;opacity:.9;margin-top:3px}
 .note{text-align:center;font-size:15px;opacity:.85;margin:0 0 10px}
 .snd{display:flex;gap:8px;justify-content:center}
 #lb .snd button,#box .snd button{width:auto;margin:0;padding:6px 12px;font-size:14px;background:#0b0b2ecc;border:1px solid #fff6}
-</style></head><body>
+</style><style id="ui-refinado">
+#galeria{background:#101724!important;padding:20px 14px 45px!important;font-family:system-ui,sans-serif!important}
+#galeria>div{max-width:760px!important}
+#galeria header{padding:8px 0 18px!important}
+#galeria .eyebrow{letter-spacing:.12em!important}
+#galeria h2{font-size:clamp(24px,5vw,32px)!important;text-shadow:none!important}
+#galeria .season{margin-top:24px!important;padding:16px;background:#182234;border:1px solid #364359;border-radius:16px}
+#galeria .season-head{justify-content:space-between;align-items:center!important}
+#galeria .season-head h3{font-size:18px!important}
+#galeria .rejilla{grid-template-columns:1fr!important;gap:9px!important}
+#galeria .carta{display:grid!important;grid-template-columns:120px minmax(0,1fr);align-items:center;border-radius:10px!important;box-shadow:none!important;background:#222e40!important;min-height:82px}
+#galeria .poster{height:100%;min-height:82px;aspect-ratio:auto!important}
+#galeria .badge{display:none!important}
+#galeria .meta{padding:10px 14px!important}
+#galeria .meta b{font-size:15px!important}
+#galeria .carta:not(:disabled):hover{transform:none!important;background:#30415a!important}
+#galeria .carta:disabled{opacity:.72!important}
+#galeria .locked{font-size:11px!important}
+#psp .psp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#psp .psp-tabs button{border:1px solid #ac8647;background:#243349;color:#ffe5ad;padding:10px 6px;border-radius:9px;font:700 13px system-ui;cursor:pointer}
+#psp .psp-tabs button.activo{background:#d6aa55;color:#251a0b}
+#psp .psp-panel[hidden]{display:none!important}
+#psp .apodo-vista{font-size:12px;color:#925012;font-weight:800;margin-top:3px}
+#psp .nick-help{font:12px/1.5 system-ui;color:#c9d3e0;margin:6px 0 12px}
+#psp .nick-grid{display:grid;gap:8px}
+#psp .nick-choice{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 13px;border:1px solid #54647c;background:#233047;color:#ffe6b5;border-radius:10px;text-align:left;cursor:pointer}
+#psp .nick-choice b{font-size:14px}#psp .nick-choice small{font-size:11px;color:#c0cada}
+#psp .nick-choice.elegido{border:2px solid #eac16a;background:#4a3a28}
+#psp .nick-choice.bloqueado{opacity:.52;cursor:not-allowed}
+@media(max-width:420px){#galeria .carta{grid-template-columns:95px minmax(0,1fr)}#galeria .season{padding:11px}}
+</style><style>.tcard .apodo-chip{background:#36264d;color:#f3ddff;border:1px solid #a77ce0;max-width:94%;white-space:normal;text-align:center}</style><style>.ptile.apodo{--aura:#ba78ff;border-color:#a77ce0!important;background:linear-gradient(145deg,#35244b,#1a2037)!important}.ptile .apodo-emblema{font-size:44px;filter:drop-shadow(0 0 9px #c08bff)}.ptile .apodo-bonus{display:block;text-align:center;color:#ebcaff;font-size:10px;padding:0 5px 8px}</style></head><body>
 <canvas id="c"></canvas>
 <div id="lb" hidden><canvas id="beach" aria-hidden="true"></canvas><div id="top"><b><img id="logomini" alt="Hooks Survivor"></b><div class="cur"><span id="cc"></span><span id="cg"></span></div><div id="tabs"></div></div><div id="view"></div></div>
 <div id="ov" hidden><div id="box"></div></div>
@@ -243,7 +273,7 @@ Object.assign(AMMO,{
  cristal:{n:'Cristales de hielo',trail:['#dff6ff','#8fd8ff','#ffffff'],hit:['#8fd8ff','#fff','#3a7fc0'],snd:'bells'},
  animatronic:{n:'Tuercas de chatarra',trail:['#c0c8d4','#7fe0ff','#5a6a7a'],hit:['#7fe0ff','#c0c8d4','#2a3a4a'],snd:'gold'}});
 const AMAP={cap_magma:'fire',grumete_magma:'fire',barrigon_magma:'fire',cap_cyber:'cristal',grumete_cyber:'cristal',grumete_galaxia:'estrella',banana_hielo:'cristal',hielo:'cristal',barrigon_oro:'oro',jerry_oro:'oro'};
-const VERSION='3.0';
+const VERSION='1.0';
 for(const[id,n,f,c1,c2]of[['rey','Tridentes reales','tri','#37e6d0','#ffe27a'],['oro','Coronas de oro','corona','#ffc21f','#fff3b0'],
  ['barrigon_oro','Anclas doradas','ancla','#ffb414','#fff0a8'],['kraken','Orbes del kraken','orbe','#a64dff','#ff7ad9'],
  ['banana_hielo','Bananas de escarcha','luna','#8fe4ff','#ffffff'],['grumete_galaxia','Planetas errantes','planeta','#9b6bff','#6ad8ff'],
@@ -383,12 +413,14 @@ function passScreen(v,prevX){const lv=passLv();
  el(v,'div','pinfo','Nivel '+lv+'/30 · '+(lv>=30?'¡completado!':(S.xp%100)+'/100 XP')+'<div class="pb"><i style="width:'+(lv>=30?100:S.xp%100)+'%"></i></div>');
  v.appendChild(track);
  PASS.forEach(([type,val],i)=>{const got=S.got.includes(i),open=i<lv;
-  const c=el(track,'div','ptile '+(type==='s'?'skin':type==='c'?'coin':'gem')+(got?' got':open?' open':' locked'));c.tabIndex=0;
+  const c=el(track,'div','ptile '+(type==='s'?'skin':type==='a'?'apodo':type==='c'?'coin':'gem')+(got?' got':open?' open':' locked'));c.tabIndex=0;
   el(c,'div','plv','Nivel '+(i+1));const art=el(c,'div','part');
   if(type==='s'){preview(art,val);el(c,'div','pwhat',SKINS.find(k=>k[0]===val)[1]);c.style.setProperty('--aura',(HEROES[val]||[0,0,'#3dffc0'])[2])}
+  else if(type==='i'){const q=el(art,'div','psp-ico pico');pixIcon(q,val);el(c,'div','pwhat','Icono '+ICN[val][0])}
+  else if(type==='a'){el(art,'span','apodo-emblema','🏷️');el(c,'div','pwhat','Sobrenombre: '+val);el(c,'small','apodo-bonus',val==='Alma ardiente'?'Incluye icono Volcán':'Incluye Fire Rey')}
   else{el(art,'span','',type==='c'?'🪙':'💎');el(c,'div','pwhat',val+(type==='c'?' monedas':' gemas'))}
   const btn=el(c,'button','',got?'✔ Cobrado':open?'Cobrar':'🔒');btn.disabled=got||!open;
-  btn.onclick=()=>{sfx(type==='s'?'buy':'coin');if(type==='c')S.coins+=val;else if(type==='g')S.gems+=val;else if(!S.owned.includes(val))S.owned.push(val);S.got.push(i);save();lobby()};
+  btn.onclick=()=>{sfx(type==='s'?'buy':'coin');cobrar(type,val);S.got.push(i);save();lobby()};
   if(type==='s')c.addEventListener('click',()=>{if(HEROES[val]&&star!==val){star=val;paint()}})});
  track.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const c=e.target.closest('.ptile');if(!c||e.target.closest('button'))return;const on=!c.classList.contains('zoom');unzoom();c.classList.toggle('zoom',on)});
  // la rueda del mouse desplaza los niveles de lado
@@ -433,13 +465,38 @@ for(const[id,base,c]of LOTE)if(POSE[base]){POSE[id]=POSE[base];COLA.push([id,POS
 Object.assign(POSE,{"hielo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA+CAYAAAB3NHh5AAAFOklEQVR4Xu2aT2hdRRTGp9KWKgGJf8AsfCmpVivBbPontiGbggpVKIq6qNRFRbGiCzcNtotuWrJRhFIlhS4Us7JioSpKEVSqhNiNIpZWLc1zEaFqEEItbWnkuy/nde7knJkzc+emafS3ec178+bOd75zzsy9r0vMIqDnjsbMxyd/EJU8tvZBc/aP5hIMuKluvVhM3dfgWNN9K/t+rYIh9tfzE9dNNLDdzepwrJOx4yW4dIa7pyb+rs9hXPSLZtlJche4LnPj54uldV7ordPl2TlXJaepycRiu+umMwgKxoJ8Fye3AFze3OgWx79yYsIcGOguxlnji/ddDgzI81ShaNW++qBFEpx42yX63HUO82xttGbZ3Ohuz0fiwdFmeSUITijY9nbk1i7nsFcwwMJtB7AIn3jC/V4qkmgKqCQYYoEbsKBgTjRhi7cnzyUWcIIx/2tj36ti+GZ/X0l0sIZJCGrKrTX3b4xRrSKC2ZLy9pEYVA7nTtMUXKeLbe/rt9mpVg3uFMsu6qSFenDTeKGCtXINT5XSVMd45baQGwmV4NgmdPxLXUO5HngFU+tf6K4eXL6piN3Ll74JxlAUHHJVquUT5ybMM8/2FRfuan4SXECIycaWYsjAnvJI1OeqwZ0zSx/dZ17d2/rsvv1Toel4wSTW16BCJy4JdFCpu7pgLAKYE9bh2W4ctfchSJrFQSxtG6FtBZ9PCmpxPbgbS9Q+LCGJ9aW0vVeScN97bkZJgq98tpvNPiJqH64D22XJ8dRbRY7KgrWpvFBQ7cOhVB5Yee0OSlPHQHIT77/zwrA3Pqn1Cyo5jFSDWOkYlwLEvnRoKOWrKio5DOwbfq27BOdkSGzVh39ZujQxp54/fUMVdYmu3vtLnRv4tqJQhy6+X2lFDrMpHu10iJT9ViKrw67TY+fOl67bufJOr7Y1VvjXPbHf3Hzb7EMwJfPuMEBaX17/otnwdGvBw0OPKJfbYvD594vXWLFaKnVpH7TgoeHP28OmHMdtbHdjgbMad0HWlCZ3OXfIaSmtbcHksg8IJGJOYlmbli8V4XRsenOQ0BiRNtkEk7vShCQWTp66UpbipvM/fzVLWYK/l42PFF9KFUpkEexLZZDqLITaVBULsjUtqatyYkMNqvPeTXPEovNXPWVlEew7yK+4/W62DnN15xQqOewT66aji8ZllxwuVxIMJGGag0NINEdV0cmCqVH5RF/887fSwSMW1HJusnRpWzQ5e/r1Tmut48W/P7q6Prj+h3d9FRxTuDw+EvWQkUhy2HbXJVS7seR2OZvDNq3uPD1H25EdD5kjxpiNoyfbn327bW1pXK8x5sf+w8G4pLoc7bDPXZDbkdxz1uIw6BvpKF57x3YE3UolxeWou6VYd9/d3S9qeW7fmPn9uw/Ez+9a99Scz6Z+5n8swzlbe+xUp3RIbAwQCzhRdaN2OCTYrV2fu08+sLqta3r14/PqsqqGQ2JjgFg7/XrMsRmf6NyoU9pHjLsxcDUu7QLaI2dQcJ3uArjdceZYTBwqEfyvh4icBBdtqXbdVHZBYKXUlpob17VDHVtVwy4QOj263UyPj5iObe9VingsuC6xzJj29aUty0V0mEtleq5EqYhXjCPRqe4SIZchlvth3BaFjPS5rHLY9wANC+gZ3d4WXRecWDvw7aAF7qJYh8ldn1D3+dKHP51htYZqN6aW3eamPV3ZeFNamhBil6/QeXnpYtyjVcx9T9ctqsl/mbwQLVrcllKidyMQ3IcXG/8LXuyo75a4bqoJTkov0P7CkDL3f45/AVFj0dgclmM2AAAAAElFTkSuQmCC", "lava": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA+CAYAAAB3NHh5AAAFIklEQVR4Xu2aXYhVVRTH94z5NQ011PQxEIpOiZGMCCIlUSCFL0JQTxUkRUjNQ0SBVC9DPYmkDwYWPfQF0UsFgg9JItRDQQSRBEU0lSGpZVJiNjnVxP/cWefsu+9ae+11zr5XvfV7mXvP3XP2/u//2mvt8zHg+oCVo8vm9n96WFSyZf2E+/bkDwNoMNgHelluXH45e7xvBRO+uz1xGOHWzSjiwhnufnnkt947jMFMH1rRddEWLrE0ToVchViAv+ObnMlpSjJWfHfDcAaqYAze0nnh6vZ/WuN8b7oc7/R258Z3tlLGkuEhVcdKZ+s3lSJVS2DwGNzMmbNlk5j4NrFg62PVqV/fU36G8PVrJjq6/eL7b9qOoV+tP78chWvX7DA6w0z7juA7jYobzIm3qzFfs7X67B8HoTgO9Cs5rSVDiOWIOkyQ0yG+86CYoISsnBLSBOdyRyRFQDT5xqhruBQSOA3CgfvuW0TFiLlchySHNad7Qeh04fKHe9mux2+bLI+Hyy7JYYJb0xcqUrJLFkxrM1eoni+SBEtJS+LU6V+z6xkaXJTlnFHBF42r+x9pTcaWl9RJEZOW5mpYkojJpWfKz08eeEMdgMauzQ8UTfb+MdyxLjHGt9aedRs2LynafHJgpvh77+dDtjXM7bBCuKSQUoORQaXsGoK2k0u1KbHBhjRlYynTcUCs764ExFLZ0MoKfieHQ8hdK6Y6LCGJjYW0XytJeOxYOPmS4Fg4g/N+x8N3WXLcEmkajQWnhvKFQlId1kIZGZRIWcdAchPHX9y2Izo/dddv45BGqFG5yBV2EPvoy09FBTehkcOAhNYJbc5JTWxK6YuRJUsToej7dj3TxAw3tmZ1W+YG2GhIaBkaNHbYpwjxxHpsISbSSlaHQ6ef/719w3/sldYWUOKmx6vfnx750a260nbB0HOHAcL62etaV0v7Vg26uz6zBdGr4yfn58MmNpXGdViC3Nm37q+yydhDrc09h++uFTib4i6wTb8CuRuGIkSnOv3g9KjnsgwEEpaSmFUwkNadRXQMEmoR6ZMtpP21y0EOc6EbHvv6l3Ntp8B3P2zris0W0lIoE6nhHBIKbyKUyOawFMqcWC1B3bn6sg6xyPxNd1mgseDYRn75VfG6CzTxuWkkOCY2DMcQTShcDsnhciPBQBKWskvSRHM0FV1bsJ+VJdFHfp5p23hY4VxuSrY6TKLJ2Q0vvFaO7dj8p7FbH1bHe+jm6javBFyeqvnAvJbDsZqrrV0ruV3O5rCPlJ033XCpc27WvXnPn2Xz+99Z3Pa/T3y32O1eUf2e22WzwzF3QW5Hcp+zKw6DE8+1nvfAsW5RZy2bbgBY3b3lg4Wi1o9vn3V3Hx4Vf393gq6LK97/6jTbfuroSPK2MzmkNbEWIBZworpNssOa4HDtxtwdmP271HXt1Vf01OWkNayJtQCxwVXPXEx0bpJDOobFXQvcGpeqQOqWUxXcZXcLt4//dMoyD41QXz2kO5Ac3GxLa5cJ5TYwsVJoS8mNy9paxk5awyEQuvHgoJs66txHd8y/SNoj0G/FSNm/VLJCou94hO5i9gj/mRKJrusuobkMsdyDcV9UsRmJ1OUkh0kod08JxzYeXFaK7hacWBCOSbuKYh2mRBUTGt5fmlu4gNWqrd2QmMthcqtzU098qSU2UxjUoo7bVdVmwudca1NlYngB/4Ti+rHwxXL7S+RiWaozexcDah3uN/4X3O8kXy1x2TRlcurkgtQnDHXO/Z/jX6mimw+x4KRIAAAAAElFTkSuQmCC", "kraken": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA+CAYAAAB3NHh5AAAFUUlEQVR4Xu2aX2gdRRTGpxpKWpXGGtH2GgXzEttgUZQihSAI4kMEKYjoQxGEoAFB8KVVQQRRHwWhSsCXIhURRDAPItSHYkChFgwt+tBWaxr/0EtJVWoolci3ydnMnnvOnJnZvSG9+oPlJruzu/Od78yZuXt3g+sB7hy8fWn62KyqZPy+u92Z9s8b0OCaHtArctcdW8T9PSuY8N3tmsNIMWxSiEPHcpDSGe5+f/bi2jiMDhx8ZtZh46JDx9aKvro34qIgFEy+v1wo/OP+MaBlAaAik4rvLk9nYApGp7Sbk2MERPrg+LM7Pyt2vXfy0Y6+UwAoQNR2pb163zoUpVqDOux3lsT7Ykkod9QX4IvmTvv/M9FBp/n45WNXcjhYpSEAYtEJ2rSiQ4GIScXZr88WGw8IB8dDxS9kFsRKBB0m/NT0QTCkMds6f6hoNn/zvlIU2vL9/HwpAGjDg4j+bJp5PSqz/97zSuX8qHmYnJYcQDpjC7mhgXP88yVyrhsiymHLaQ6NeW0MW6kswZ2Gy6ePHhTbDo9Nlvt5dphV2mfF6bLyhpzT3FortFoSLZiKR44764kowVrR0vh27sv1pLFCUPDV4urotRcKUSf+2WoGWhVsuSqtnMBi6zbnbli+7/yHL5kdsGg9+UbRpP+PakuM0eGxyaX23ofd0ItjxcEtb39afA4GLioKllZYHKkohNbGBCqoVl05RbVFABtEFEzVWKt0EhBbuGsAsTRtWNMKjpPDHNwP7qaSNA9raGJDKe3PlSQ8tE9abUmCBz/5Qp2SQNRKq5v4LmuOp2SaRW3Bsam8Xoiah61U7p8/VzaJGcdAcxP73514Kxif3PELagkuvv86Vxa3mCptAbHPTe23mmVTSzDwHwjEuktITlpi6wa1kSpN8PF87OW92U6AbaMjlcoNQlORVaFrpzSHUjzVaYuc+VajUYc7nP7pz8p9hxfeCWq70HqzPP7j/Ztc3y2hRWIna+4wQFr/tufe5fTZvcNd/9E3QZGcufGh5lPPo/Y8rEHu/PXE7rLJ6YHn1fa+u6nA2Rh3Gx/D5C5PRYiOdXpoeq50OQQEEikrsdrTEkcbdymiY4SmiPRprGhp7hLk8I3XbXdb5w9UOsHTmResK7+33a0zx4tzcoUSjTgcKzYVCPWpKxY0VrS0VJbGrlWg+neOdIhF5a+7ympEcGgh3zdoz6OW+Kap5XBILE9HjiUULnOacLmWYKAJi1klWaIl6orOFuyvqDTRV9rtysIjFcnlujRSpX2nydmLLzy22reVv1sPVKcjiV+fvsfUVLg8s/o9PIUsh313OdbYTaVplxtz2Eerzg+OXHLOnXLfHXq1bL5r32uVc3cdOeU+f+hxMy65Lic7HHIXNO1I09fsisPgpg++Kj4fOfKx6VYuOS4nraVT3R2YOqpqWZgYc5un9fcjL413vqOxePIH8XpYZ8cuO6NT2hKbAsQCSVS3iXbYEszHbshd51afY1/ePqpq7IbLUWPYEpvGuUr64bl2SHTTRKd0iDR345HGuDYLxC45TcHddBeg2Gz85UR8FGpivnpITyAlpGjrY7eayhwEVkttrbhJVduq2FFjmAOhA1OHnZs57hYmnqoZ8zSK+3rQ/bUpi6M6LKUyPVeiVMQn2tFNc90lLJchVvph3BeFjAy5HOVw6AFa8fPK1OFSdLeQxPqBL4NmfIsSHSZ3Q0I7ny9p73eEx27KWObFLXZ15aO+1BKKFMRu7OddXV1M+FxeTPd8x9IZ+aRtm9l+/eV1DXVayone1YA5D/ca/wvudaK/LUnVNCY4ObUg9heGnGv/5/gXpafirdAw8WcAAAAASUVORK5CYII="});
 const DAY=864e5,SHOP0=new Date(2026,11,27).getTime(),ROT_DAYS=5;
 const FIXED=['marino','selva'];
+// ===== Iconos pixel art (12x12) =====
+const PIXPAL={k:'#14141c',w:'#fff',g:'#9fb4bd',d:'#4a5a66',r:'#e8402c',o:'#ff9a2a',y:'#ffd23f',v:'#43c465',V:'#1f7a45',c:'#3dffc0',b:'#4aa3ff',B:'#1d5fa8',m:'#8a5a2c',p:'#b06bff',s:'#f1d9a8'};
+const PIX=Object.fromEntries(Object.entries({
+'⚓':'.....gg.....|....g..g....|.....gg.....|..gggggggg..|.....gg.....|.....gg.....|.g...gg...g.|gg...gg...gg|.g...gg...g.|.gg..gg..gg.|..gggggggg..|....gggg....',
+'🏴‍☠️':'mkkkkkkkkkk.|mkkkwwwwkkk.|mkkwwwwwwkk.|mkkwkwwkwkk.|mkkwwwwwwkk.|mkkkwkwkkkk.|mkwkkkkkkwk.|mkkkwwwwkkk.|mkwkkkkkkwk.|m...........|m...........|m...........',
+'🦜':'....rrrr....|...rrrrrr...|...rrwkryy..|...rrrrryyy.|..rrrrrr.y..|..bbrrrr....|.bbbbrrr....|.bbbbyy.....|..bbyyy.....|...mmmmmm...|..rr........|.rr.........',
+'🧭':'....yyyy....|..yywwwwyy..|.ywwwrrwwwy.|.ywwwrrwwwy.|ywwwwrrwwwwy|ywwwwkkwwwwy|ywwwwddwwwwy|ywwwwddwwwwy|.ywwwddwwwy.|.ywwwwwwwwy.|..yywwwwyy..|....yyyy....',
+'🗺️':'............|sssmsssssmss|sbssmssssmss|bbbsmssrsrss|sbssmsssrsss|ssssmssrsrss|sskksmsssmss|skssskssssss|ksssssmkksvs|sssssmsssvvv|sssssmssssms|............',
+'🐙':'....pppp....|..pppppppp..|.pppppppppp.|.ppwkppwkpp.|.ppkkppkkpp.|.pppppppppp.|..pppppppp..|.pp.pppp.pp.|pp..p..p..pp|p..pp..pp..p|.p.p....p.p.|............',
+'🦈':'............|......g.....|.....gg.....|....ggg...g.|..ggggggg.gg|.gkgggggggg.|gggggggggg..|gwkwkwgggg..|.wwwwwww..gg|...ww.......|bbbbbbbbbbbb|BBBBBBBBBBBB',
+'💰':'....mmmm....|.....mm.....|....yyyy....|...mmmmmm...|..mmmyymmm..|.mmmyyyymmm.|.mmyymmmmmm.|.mmmyyyymmm.|.mmmmmmyymm.|.mmmyyyymmm.|..mmmyymmm..|...mmmmmm...',
+'⚔️':'g..........g|gg........gg|.gg......gg.|..gg....gg..|...gg..gg...|....gggg....|.....gg.....|....gggg....|.yygg..ggyy.|..yy....yy..|.mmyy..yymm.|mm........mm',
+'🐚':'............|....ssss....|..ssmssmss..|.smssmssmss.|.smssmssmss.|smssmssmssms|.smsmssmsms.|..smmssmms..|...smssms...|....mmmm....|..mm....mm..|............',
+ic_ojo:'....gggg....|..ggddddgg..|.gddkkkkddg.|.gdkkcckkdg.|gdkkcwcckkdg|gdkkccccckdg|gdkkccccckdg|gdkkkcckkkdg|.gdkkkkkkdg.|.gddkkkkddg.|..ggddddgg..|....gggg....',
+ic_engrane:'....yy.yy...|..y.yyyyy.y.|.yyyyyyyyyy.|..yyyookyy..|yyyookkooyyy|.yyokkkkoyy.|.yyokkkkoyy.|yyyookkooyyy|..yyyooyyy..|.yyyyyyyyyy.|.y.yyyyy.y..|...yy.yy....',
+ic_robot:'.....rr.....|.....dd.....|..gggggggg..|.gggggggggg.|ggkkkkkkkkgg|ggkcckkcckgg|ggkcckkcckgg|ggkkkkkkkkgg|.gggggggggg.|.ggkwkwkwgg.|..gggggggg..|...dd..dd...',
+ic_llama:'......r.....|.....rr.....|....rrr..r..|...rrrr.rr..|..rrrorrrr..|.rrroorrrrr.|.rrooyoorrr.|rrooyyyoorr.|rrooyywyoorr|.rooywwyoor.|..ooywwyoo..|...oooooo...',
+ic_volcan:'....o..r....|..r..yo...o.|.....oo.....|....royr....|...kyooyk...|...kkorkk...|..kkkorkkk..|..kkkkokkk..|.kkmkkorkkk.|.kmkkkkokmk.|kmmkkkkrkkmk|rrrrrrrrrrrr',
+ic_fenix:'.....yy.....|r....ywk...r|rr...yyoo.rr|rrr..yy..rrr|orrr.yy.rrro|oorrryyrrroo|.ooooyyoooo.|..oooyyooo..|....ryyr....|...rr..rr...|..rr.rr.rr..|.....rr.....'
+}).map(([k,v])=>[k,v.split('|')]));
+const ICN={ic_ojo:['Ojo de Jerry',3],ic_engrane:['Engrane dorado',3],ic_robot:['Robot chatarra',3],ic_llama:['Llama viva',4],ic_volcan:['Volcán',4],ic_fenix:['Fénix',4]};
+function pixIcon(box,k){const c=el(box,'canvas'),g=c.getContext('2d');c.width=c.height=16;PIX[k].forEach((row,y)=>[...row].forEach((ch,x)=>{if(PIXPAL[ch]){g.fillStyle=PIXPAL[ch];g.fillRect(x+2,y+2,1,1)}}));return c}
+// Temporada 3 en adelante: cambia niveles del pase por iconos exclusivos (o mueve skins)
+const conNivel=(l,o)=>{for(const n in o)l[n-1]=o[n];return l};
+function cobrar(type,val){if(type==='c')S.coins+=val;else if(type==='g')S.gems+=val;else if(type==='a'){S.apodos=S.apodos||[];if(!S.apodos.includes(val))S.apodos.push(val);if(val==='Alma ardiente'){S.icons=S.icons||[];if(!S.icons.includes('ic_volcan'))S.icons.push('ic_volcan')}if(val==='Corazón volcánico'&&!S.owned.includes('fire_rey'))S.owned.push('fire_rey')}else if(type==='i'){S.icons=S.icons||[];if(!S.icons.includes(val))S.icons.push(val)}else if(!S.owned.includes(val))S.owned.push(val)}
 const passList=sk=>[['c',100],['g',10],['s',sk[3]],['g',15],['c',150],['c',200],['g',20],['c',250],['s',sk[8]],['g',25],['c',300],sk[11]?['s',sk[11]]:['g',30],['c',400],['g',40],['s',sk[14]],...[200,200,200,200,200,300,300,300,300,300,400,400,400,400,1000].map(n=>['c',n])];
 const P1=passList({3:'rey',8:'e',14:'j'});P1[2]=['c',150];P1[4]=['s','rey'];
 const SEASONS={
  1:{name:'Temporada 1',start:SHOP0,end:new Date(2027,0,19).getTime(),last:'18 de enero',bg:'playa',pass:P1,heroes:{rey:['Rey del Mar',5,'#ffc52e'],j:['Capitán Barrigón',15,'#ff7ab0'],e:['Pirata Rojo',9,'#ff5a4a']}},
  2:{name:'Temporada 2 · Banana',start:new Date(2027,0,19).getTime(),end:new Date(2027,1,19).getTime(),last:'18 de febrero',bg:'jungla',pass:passList({3:'banana',8:'banana_gorra',14:'banana_marina'}),heroes:{banana:['Banana',3,'#ffe14a'],banana_marina:['Banana Marina',15,'#3dffe0'],banana_gorra:['Banana con Gorra',9,'#ffb02e']}},
- 3:{name:'Temporada 3 · Robot Jerry',start:new Date(2027,1,19).getTime(),end:new Date(2027,2,19).getTime(),last:'18 de marzo',bg:'fabrica',pass:passList({3:'jerry',8:'jerry_lazo',14:'jerry_marino'}),heroes:{jerry:['Jerry',3,'#8fe0a0'],jerry_marino:['Jerry Marino',15,'#6a8cff'],jerry_lazo:['Jerry con Lazo',9,'#ff5a6a']}},
- 4:{name:'Temporada 4 · Fire',start:new Date(2027,2,19).getTime(),end:new Date(2027,3,19).getTime(),last:'18 de abril',bg:'templo',pass:passList({3:'fire',8:'fire_rey',14:'fire_fortachon'}),heroes:{fire:['Fire',3,'#ff6a3a'],fire_fortachon:['Fire Fortachón',15,'#ff3b1c'],fire_rey:['Fire Rey',9,'#ffd23f']}}};
+ 3:{name:'Temporada 3 · Robot Jerry',start:new Date(2027,1,19).getTime(),end:new Date(2027,2,19).getTime(),last:'18 de marzo',bg:'fabrica',pass:conNivel(passList({}),{3:['i','ic_ojo'],9:['i','ic_engrane'],15:['s','jerry'],20:['s','jerry_lazo'],25:['i','ic_robot'],30:['s','jerry_marino']}),heroes:{jerry:['Jerry',15,'#8fe0a0'],jerry_marino:['Jerry Marino',30,'#6a8cff'],jerry_lazo:['Jerry con Lazo',20,'#ff5a6a']}},
+ 4:{name:'Temporada 4 · Fire',start:new Date(2027,2,19).getTime(),end:new Date(2027,3,19).getTime(),last:'18 de abril',bg:'templo',pass:conNivel(passList({}),{3:['i','ic_llama'],9:['a','Alma ardiente'],15:['s','fire'],23:['a','Corazón volcánico'],25:['i','ic_fenix'],30:['s','fire_fortachon']}),heroes:{fire:['Fire',15,'#ff6a3a'],fire_fortachon:['Fire Fortachón',30,'#ff3b1c'],fire_rey:['Fire Rey',23,'#ffd23f']}}};
 const ROTS={
  1:[['Marea navideña',['santa','kraken','coral','fantasma']],['Botín legendario',['oro','sombra','hielo','santa']],['Noche de espectros',['fantasma','kraken','sombra','coral']]],
  2:[['Operación Espía',['raton_agente','raton_infiltrado','banana_detective','banana_secreta']],['Cocina pirata',['cap_pizza','grumete_sushi','barrigon_burger','ninja']],['Verano en el puerto',['cap_verano','grumete_verano','barrigon_verano','grumete_rubio']],['Marea nueva',['grumete_galaxia','rojo_sombra','barrigon_oro','raton_rojo']],['Ratonera',['raton_gris','ninja','grumete_rubio','raton_rojo']]],
@@ -458,7 +515,7 @@ let shownSeason=0;
 function syncSeason(){const n=seasonNow();
  if(S.season===1&&(S.xp>0||S.st.games>0||Object.keys(S.tier).length))S.vet=true;
  if(n!==S.season){S.stash=S.stash||{};S.stash[S.season]={xp:S.xp,got:S.got};const t=S.stash[n]||{xp:0,got:[]};S.xp=t.xp;S.got=t.got;S.season=n;S.bg='';save()}
- if(n!==shownSeason){shownSeason=n;PASS=SEASONS[n].pass;HEROES=SEASONS[n].heroes;star=Object.keys(HEROES).find(k=>HEROES[k][1]===15)}}
+ if(n!==shownSeason){shownSeason=n;PASS=SEASONS[n].pass;HEROES=SEASONS[n].heroes;star=Object.keys(HEROES).sort((a,b)=>HEROES[b][1]-HEROES[a][1])[0]}}
 // 4 skins nuevas por tienda: primero las que menos han salido y, en empate, las que antes dejan de venderse
 const NUEVAS1=(()=>{const a=['cap_esmeralda','barrigon_uva','cap_real','barrigon_noche'];
  return[a,a,['cap_oliva2','barrigon_oliva2','cap_mandarina2','barrigon_aurora2','cap_orquidea2','barrigon_orquidea2','cap_galaxia2','barrigon_galaxia2'],['cap_turquesa2','barrigon_turquesa2','barrigon_ceniza2','cap_fenix2','cap_ceniza2','barrigon_mandarina2','cap_ocaso2','barrigon_ocaso2'],a]})();
@@ -518,7 +575,7 @@ function newsPanel(h){ytPanel(h);
  const n=seasonNow(),N=SEASON_NEWS[n],f=el(w,'figure');
  if(n===1){el(f,'img').src=ISLA;f.querySelector('img').alt=N.alt}else newsArt(f,n,N.alt);
  el(f,'figcaption','',N.cap);
- for(const[k,t,d]of N.items){const it=el(w,'div','nitem');preview(el(it,'span'),k);el(it,'div','','<b>'+t+'</b>'+d)}}
+ for(const[k,t,d]of N.items){const it=el(w,'div','nitem');if(PIX[k])pixIcon(el(it,'span'),k);else preview(el(it,'span'),k);el(it,'div','','<b>'+t+'</b>'+d)}}
 const SEASON_NEWS={
 1:{alt:'Tres piratas miran una isla al atardecer desde su barco',cap:'<b>¡Tierra a la vista!</b>Tres piratas, una isla. ¿Quién llegará primero?',items:[
  ['j','Pase · Temporada 1','Pirata Rojo, Rey del Mar y Barrigón, hasta el 18 de enero.'],
@@ -534,6 +591,8 @@ const SEASON_NEWS={
  ['cap_pizza','Cocina y verano','Llegan a la tienda Pizzarín, Sushi, Burger y el trío veraniego.'],
  ['raton_gris','Ratones','Nueva sección de skins en el casillero.']]},
 3:{alt:'Jerry posa en la chatarrería bajo los focos',cap:'<b>Jerry entra en escena</b>Un ojo, dos antenas y mucha actitud.',items:[
+ ['ic_robot','Pasaporte del pirata','Nuevo: tu nivel general y tu icono.'],
+ ['ic_ojo','Iconos exclusivos del pase','Ojo de Jerry, Engrane dorado y Robot chatarra.'],
  ['jerry','Pase · Temporada 3','Jerry, Jerry con Lazo y Jerry Marino, hasta el 18 de marzo.'],
  ['jerry_lazo','Rayo láser','La habilidad de Jerry atraviesa todo lo que toca.'],
  ['chatarron','Nuevo mini jefe: Chatarrón','Sobrevívelo antes de enfrentarte a Jerry.'],
@@ -541,6 +600,7 @@ const SEASON_NEWS={
  ['cap_cyber','Moda cyberpunk','Capitán y Grumete Cyberpunk llegan a la tienda.'],
  ['esqueleto','Más fondos','Abismo, Puerto Neón y Cementerio de Barcos.']]},
 4:{alt:'Fire escupe una llamarada frente al volcán',cap:'<b>¡Fire está que arde!</b>El volcán despertó y no viene solo.',items:[
+ ['ic_llama','Iconos exclusivos del pase','Llama viva, Volcán y Fénix.'],
  ['fire','Pase · Temporada 4','Fire, Fire Rey y Fire Fortachón, hasta el 18 de abril.'],
  ['fire_rey','Infierno','La habilidad de Fire: un anillo de fuego a tu alrededor.'],
  ['golem','Dos mini jefes','El gólem y el cangrejo te cortan el paso hacia Fire.'],
@@ -1171,12 +1231,23 @@ function autoCine(){if(cineOpen||mode!=='menu'||$('intro'))return;const n=season
  if(!seen('h1')){mark('h1');cineInicio(autoCine)}
  else if(!seen('h'+n)){mark('h'+n);cine(storySlides(n),autoCine)}
  else if(tab==='pass'&&!seen('p'+n)){mark('p'+n);cine(passSlides(n))}}
-function replayMenu(){mode='menu';const list=[];
- for(let n=1;n<=4;n++){if(seen('h'+n))list.push([n===1?'Historia inicial':SEASONS[n].name,storySlides(n)]);if(seen('p'+n))list.push(['Pase · Temporada '+n,passSlides(n)]);if(seen('ev'+n))list.push(['Evento final · Temporada '+n,eventSlides(n)])}
- const o=el(document.body,'div','');o.id='cine';
- el(o,'p','',list.length?'Tus cinemáticas':'Todavía no has visto ninguna cinemática.');
- for(const[name,sl]of list){const b=el(o,'button','',name);b.onclick=()=>{o.remove();if(name==='Historia inicial')cineInicio();else if(name==='Evento final · Temporada 1')cineTsunami();else cine(sl)}}
- el(o,'button','','Cerrar').onclick=()=>o.remove()}
+function replayMenu(){mode='menu';
+ const o=el(document.body,'div');o.id='cine';o.className='galeria';o.setAttribute('role','dialog');o.setAttribute('aria-label','Cinemáticas');o.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')o.remove()};
+ const h=el(o,'header','','<h2>🎬 Cinemáticas</h2>'),x=el(h,'button','x','✕');x.type='button';x.setAttribute('aria-label','Cerrar');x.onclick=()=>o.remove();x.focus();
+ const box=el(o,'div','lista');let total=0;
+ for(let n=1;n<=4;n++){const l=[];
+  if(seen('h'+n))l.push([n===1?'Historia inicial':'Historia',storySlides(n),1,()=>n===1?cineInicio():cine(storySlides(n))]);
+  if(seen('p'+n))l.push(['Pase de batalla',passSlides(n),0,()=>cine(passSlides(n))]);
+  if(seen('ev'+n))l.push(['Evento final',eventSlides(n),0,()=>n===1?cineTsunami():cine(eventSlides(n))]);
+  if(!l.length)continue;total+=l.length;
+  el(box,'h3','',n===1?'Temporada 1':SEASONS[n].name);const g=el(box,'div','fila');
+  for(const[name,sl,i,ver]of l){const b=el(g,'button','clip');b.type='button';b.onclick=()=>{o.remove();ver()};miniatura(b,sl[i]||sl[0]);el(b,'i','','▶');el(b,'span','',name)}}
+ if(!total)el(box,'p','','Todavía no has visto ninguna cinemática.')}
+// portada fija de una cinemática: su fondo y sus personajes
+function miniatura(p,s){const c=el(p,'canvas'),g=c.getContext('2d');c.width=240;c.height=135;g.imageSmoothingEnabled=false;
+ const art=(s.art||[]).filter(k=>SPR[k]).slice(0,3),imgs=art.map(k=>{const m=new Image();m.src=SPR[k].src;return m});
+ const draw=()=>{backdrop(g,s.bg,0);art.forEach((k,j)=>{const sp=SPR[k],m=imgs[j];if(!m.complete)return;const H=art.length>2?66:90,w=H*sp.w/sp.h;g.drawImage(m,8*sp.w,0,sp.w,sp.h,240*(j+1)/(art.length+1)-w/2,128-H,w,H)})};
+ draw();imgs.forEach(m=>m.addEventListener('load',draw));setTimeout(draw,400)}
 const lobby0=lobby;
 lobby=function(){lobby0();if(tab==='home'){const host=$('home')||$('view');const dock=el(host,'div');dock.id='dock';
   const icon=(id,ic,label,fn)=>{const b=el(dock,'button','',ic);b.id=id;b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=()=>fn(b);return b};
@@ -1451,6 +1522,7 @@ html,body{background:#08151b;color:#f4ead7;font-family:'DM Sans',sans-serif}
 #news>*{flex:none}
 #news .nhead{display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-size:18px;color:#fff0c4;text-shadow:0 2px 0 #2e1a0c}
 #lb #news .nhead button{width:32px;height:32px;margin:0;padding:0;border-radius:50%;background:#2e1a0c;border:2px solid var(--brass);color:#ffe7a8}
+#news .nitem span>canvas:not([data-k]){width:40px;height:40px}
 #news figure{margin:0;background:var(--paper);border:3px solid #7a5128;border-radius:10px;overflow:hidden;box-shadow:0 5px 0 #2e1a0c}
 #news img{display:block;width:100%;height:auto;image-rendering:pixelated}#view #news canvas.nart{display:block;width:100%!important;height:auto!important;max-height:none!important;max-width:none!important;box-shadow:none;filter:none;image-rendering:pixelated}
 #news figcaption{padding:8px 10px;font-size:12px;font-weight:600;line-height:1.4;color:var(--ink)}
@@ -1674,39 +1746,75 @@ cineTsunami=done=>play(finale(1),'doom',done,'Final de temporada');
 cine=(sl,done)=>{const n=sn(sl);if(sl.some(s=>s.big))play(finale(n),'doom',done,'Final de temporada');else if(sl[0].head==='Pase de batalla')play(pass(n,sl[0].art),'party',done,'Pase de batalla');else if(sl[0].head==='Hooks Survivor')play(intro(),'epic',done,'Cinemática inicial');else play(story(n),'epic',done,SEASONS[n].name)};
 // ===== Galería de cinemáticas con miniaturas =====
 const css=document.createElement('style');css.textContent=`
-#galeria{position:fixed;inset:0;z-index:999;overflow-y:auto;background:linear-gradient(#0c2338,#07151d 60%);color:#f6ead0;font:14px/1.4 Georgia,serif;padding:max(16px,env(safe-area-inset-top)) 14px 30px;box-sizing:border-box}
-#galeria>div{max-width:640px;margin:0 auto}
-#galeria header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#galeria h2{font:900 clamp(24px,6vw,38px) Cinzel,Georgia,serif;color:#ffd36b;margin:0}
-#galeria button{cursor:pointer;font:700 14px sans-serif;border-radius:20px;border:2px solid #b98a45;background:#2e1a0c;color:#ffe7a8;padding:9px 16px}
-#galeria .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:18px}
-#galeria .carta{padding:0;overflow:hidden;border-radius:12px;text-align:left}
-#galeria canvas{display:block;width:100%;aspect-ratio:16/9}
-#galeria .carta span{display:block;padding:6px 8px;font-size:12px}
-#galeria .carta small{display:block;font-weight:400;font-size:10px;opacity:.75}`;
+#galeria{position:fixed;inset:0;z-index:999;overflow-y:auto;background:radial-gradient(ellipse at 50% -20%,#23465b 0%,#101f31 48%,#080f1b 100%);color:#f6ead0;font:14px/1.5 Georgia,serif;padding:clamp(16px,4vw,42px) 16px 60px;box-sizing:border-box}
+#galeria *{box-sizing:border-box}
+#galeria>div{max-width:1050px;margin:0 auto}
+#galeria header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #a7825366;padding-bottom:20px}
+#galeria .eyebrow{color:#e6b968;letter-spacing:.24em;text-transform:uppercase;font:700 11px sans-serif;margin:0 0 5px}
+#galeria h2{font:900 clamp(27px,5vw,43px) Cinzel,Georgia,serif;color:#ffe3a1;margin:0;text-shadow:0 3px 18px #ff9e3333}
+#galeria .sub{color:#b6c5cf;margin:9px 0 0;font:13px sans-serif}
+#galeria button{cursor:pointer;color:#ffe7a8;font:700 14px sans-serif}
+#galeria .close{flex:none;background:#253144;border:1px solid #ab895a;border-radius:12px;padding:11px 17px}
+#galeria .close:hover,#galeria .close:focus-visible{background:#3e4d60;outline:2px solid #ffd36b;outline-offset:2px}
+#galeria .season{margin-top:28px}
+#galeria .season-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+#galeria .season-head h3{margin:0;font:700 clamp(18px,3vw,24px) Cinzel,Georgia,serif;color:#f7d69a}
+#galeria .season-head .count{font:700 11px sans-serif;color:#b9c6d2;background:#233447;border:1px solid #405266;border-radius:99px;padding:5px 10px}
+#galeria .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:15px}
+#galeria .carta{display:block;position:relative;padding:0;text-align:left;border:1px solid #9d7a4d;border-radius:15px;overflow:hidden;background:linear-gradient(150deg,#273144,#151c2c);box-shadow:0 9px 25px #0005;transition:transform .18s,border-color .18s,box-shadow .18s}
+#galeria .carta:not(:disabled):hover{transform:translateY(-4px);border-color:#ffe09a;box-shadow:0 13px 30px #0009,0 0 0 1px #d6a458}
+#galeria .carta:focus-visible{outline:3px solid #ffe09a;outline-offset:3px}
+#galeria .poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 40%,#65452c,#182639 75%)}
+#galeria .poster canvas{display:block;width:100%;height:100%;object-fit:cover}
+#galeria .badge{position:absolute;top:10px;left:10px;background:#101c2be8;border:1px solid #e4b96a99;border-radius:6px;padding:4px 8px;color:#ffe4a8;font:800 10px sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#galeria .playmark{position:absolute;right:12px;bottom:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e7ad53;color:#17212e;font:900 15px sans-serif;box-shadow:0 3px 15px #0008}
+#galeria .meta{display:block;padding:12px 13px 15px}
+#galeria .meta b{display:block;color:#ffe5b4;font:700 16px Cinzel,Georgia,serif;line-height:1.25}
+#galeria .meta small{display:block;color:#aebcca;font:12px sans-serif;margin-top:6px}
+#galeria .carta:disabled{cursor:not-allowed;opacity:.64;border-color:#536070}
+#galeria .carta:disabled .poster{filter:grayscale(.8) brightness(.65)}
+#galeria .locked{position:absolute;inset:0;display:grid;place-items:center;color:#fff2d5;font:700 14px sans-serif;text-shadow:0 2px 7px #000;background:#08132255}
+@media(max-width:520px){#galeria header{align-items:flex-start}#galeria .close{padding:9px 11px}#galeria .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#galeria .meta{padding:10px}#galeria .meta b{font-size:13px}#galeria .meta small{font-size:11px}#galeria .season-head{flex-wrap:wrap}}
+`;
 document.head.appendChild(css);
-replayMenu=function(){mode='menu';const list=[];
+replayMenu=function(){
+ mode='menu';document.getElementById('galeria')?.remove();
+ const o=el(document.body,'div','');o.id='galeria';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Galería de cinemáticas');
+ const w=el(o,'div'),h=el(w,'header'),heading=el(h,'div');
+ el(heading,'p','eyebrow','ARCHIVO DE AVENTURAS');el(heading,'h2','','🎬 Cinemáticas');
+ el(heading,'p','sub','Revive tus historias, pases y finales. Descubre nuevas escenas jugando.');
+ const x=el(h,'button','close','✕ Cerrar');x.type='button';
+ const close=()=>o.remove();x.onclick=close;
+ o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
+ const thumbs=[];let unlocked=0;
+ const names={1:{h:'Mar abierto',p:'Los tesoros del mar',ev:'El tsunami'},2:{h:'¡Llegó la Banana!',p:'La jungla de Banana',ev:'La selva se oxida'},3:{h:'El robot Jerry',p:'Tecnología desatada',ev:'Sobrecarga'},4:{h:'La isla de fuego',p:'El poder de Fire',ev:'El último fuego'}};
  for(let n=1;n<=4;n++){
-  if(seen('h'+n))list.push(n===1?['Historia inicial',intro,'epic']:[SEASONS[n].name,()=>story(n),'epic']);
-  if(seen('p'+n))list.push(['Pase · Temporada '+n,()=>pass(n,passSlides(n)[0].art),'party']);
-  if(seen('ev'+n))list.push(['Final · Temporada '+n,()=>finale(n),'doom'])}
- const o=el(document.body,'div','');o.id='galeria';o.setAttribute('role','dialog');o.setAttribute('aria-label','Cinemáticas');
- const w=el(o,'div'),h=el(w,'header','','<h2>Cinemáticas</h2>'),x=el(h,'button','','Cerrar');
- x.onclick=()=>o.remove();o.onkeydown=e=>{if(e.key==='Escape')o.remove()};x.focus();
- if(!list.length)el(w,'p','','Todavía no has visto ninguna cinemática. Juega para descubrirlas.');
- const thumbs=[],grid=el(w,'div','rejilla');
- // título propio de cada historia y final
- const TIT={'Historia inicial':'Mar abierto','Final · Temporada 1':'El tsunami','Final · Temporada 2':'La selva se oxida','Final · Temporada 3':'Sobrecarga','Final · Temporada 4':'El último fuego'};
- [,,'¡Llegó la Banana!','El robot Jerry','La isla de fuego'].forEach((t,n)=>TIT[SEASONS[n].name]=t);
- for(const k of[1,2,3,4])TIT['Pase · Temporada '+k]='Skins de la temporada '+k;
- for(const[name,make,mood]of list){const card=el(grid,'button','carta');card.type='button';
-  const c=el(card,'canvas');c.width=480;c.height=270;el(card,'span','','<b>'+TIT[name]+'</b><small>'+name+'</small>');
-  card.onclick=()=>{o.remove();play(make(),mood,null,name)};
-  // una sola imagen: la segunda escena, que es la más representativa
-  thumbs.push([c,make()[1]])}
- // se repinta porque algunas imágenes tardan en cargar
- const paint=()=>{if(!o.isConnected)return;const prev=g;for(const[c,sc]of thumbs){g=c.getContext('2d');g.save();g.setTransform(c.width/W,0,0,c.height/H,0,0);sc.draw(sc.d*.65,2);g.restore()}g=prev};
- for(const ms of[0,300,1200])setTimeout(paint,ms)};
+  const season=el(w,'section','season'),sh=el(season,'div','season-head');
+  el(sh,'h3','',SEASONS[n].name);
+  const count=el(sh,'span','count');const grid=el(season,'div','rejilla');let countSeen=0;
+  const entries=[
+   {key:'h',kind:'Historia',title:names[n].h,make:()=>n===1?intro():story(n),mood:'epic'},
+   {key:'p',kind:'Pase de batalla',title:names[n].p,make:()=>pass(n,passSlides(n)[0].art),mood:'party'},
+   {key:'ev',kind:'Gran final',title:names[n].ev,make:()=>finale(n),mood:'doom'}
+  ];
+  for(const entry of entries){
+   const available=seen(entry.key+n);if(available){unlocked++;countSeen++}
+   const card=el(grid,'button','carta');card.type='button';card.disabled=!available;
+   card.setAttribute('aria-label',entry.title+' · '+entry.kind+(available?' · Reproducir':' · Bloqueada'));
+   const poster=el(card,'div','poster'),canvas=el(poster,'canvas');canvas.width=480;canvas.height=270;
+   el(poster,'span','badge',entry.kind);
+   if(available){el(poster,'span','playmark','▶');card.onclick=()=>{close();play(entry.make(),entry.mood,null,entry.title)};
+    try{const slides=entry.make();if(slides.length)thumbs.push([canvas,slides[Math.min(1,slides.length-1)]])}catch(err){console.warn('Miniatura no disponible',err)}
+   }else el(poster,'span','locked','🔒 Por descubrir');
+   const meta=el(card,'span','meta');el(meta,'b','',entry.title);el(meta,'small','',entry.kind+' · Temporada '+n);
+  }
+  count.textContent=countSeen+' de 3 desbloqueadas';
+ }
+ const subtitle=heading.querySelector('.sub');subtitle.textContent=unlocked+' de 12 cinemáticas desbloqueadas · Selecciona una para reproducirla.';
+ x.focus();
+ const paint=()=>{if(!o.isConnected)return;const previous=g;try{for(const[c,sc]of thumbs){if(!sc||typeof sc.draw!=='function')continue;g=c.getContext('2d');g.save();try{g.setTransform(c.width/W,0,0,c.height/H,0,0);sc.draw((sc.d||6)*.65,2)}finally{g.restore()}}}finally{g=previous}};
+ for(const ms of[0,300,1200])setTimeout(paint,ms);
+};
 if(mode==='menu')lobby();
 // Portada animada
 const it=document.getElementById('intro');if(it){const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;border-radius:inherit';it.prepend(cv);const x=cv.getContext('2d');(function loop(){if(!it.isConnected)return;const t=calm?0:performance.now()/1000,n=seasonNow();g=x;world(n,t);ship(200+Math.sin(t*.2)*60,420+Math.sin(t*1.5)*6,.7,t);sea(455,PAL[n][4],t,10,2);air(n,t);box(0,0,W,H,'#0004');requestAnimationFrame(loop)})()}
@@ -1807,8 +1915,11 @@ for(const k of SKINS)if(k[2]==='Común')k[2]='Poco común';
 // nuevo = de esta temporada y primera rotación en la que sale
 const esNuevo=id=>{const n=seasonNow();if((SINCE[id]||1)!==n)return false;const L=n===1?rotList():ROTS[n],i=rotNow();
  if(!L[i%L.length][1].includes(id))return false;for(let j=0;j<i;j++)if(L[j%L.length][1].includes(id))return false;return true};
+window.APODOS_EPICOS={cap_pizza:'Chef de los mares',barrigon_burger:'Rey del banquete',banana_fresa:'Dulce aventurero',jerry_rubi:'Brillo carmesí'};
 const shop0=shopScreen;
 shopScreen=v=>{shop0(v);for(const c of v.querySelectorAll('.tcard[data-id]')){const id=c.dataset.id;el(c,'em','stag','T'+(SINCE[id]||1));
+ if(seasonNow()>=3&&(SKINS.find(k=>k[0]===id)||[])[2]==='Legendario'){const sp=SPR[id],h=Math.round(sp.h*.75),chip=el(c,'div','picon'),cv=el(chip,'canvas'),im=new Image();cv.width=sp.w;cv.height=h;im.onload=()=>cv.getContext('2d').drawImage(im,8*sp.w,0,sp.w,h,0,0,sp.w,h);im.src=sp.src;el(chip,'span','','Incluye este icono de Pasaporte')}
+ if(window.APODOS_EPICOS[id]){const chip=el(c,'div','picon apodo-chip');el(chip,'span','','🏷️ Incluye sobrenombre: '+window.APODOS_EPICOS[id])}
  if(!S.owned.includes(id)&&esNuevo(id)){c.classList.add('es-nuevo');el(c,'em','nuevo','¡NUEVO!')}}};
 if(mode==='menu')lobby();
 })();
@@ -1903,7 +2014,7 @@ function ventana(titulo,texto,opciones){
 function reclamarTodo(){
  const lv=passLv();let n=0;
  PASS.forEach(([type,val],i)=>{if(i>=lv||S.got.includes(i))return;
-  if(type==='c')S.coins+=val;else if(type==='g')S.gems+=val;else if(!S.owned.includes(val))S.owned.push(val);
+  cobrar(type,val);
   S.got.push(i);n++});
  if(n){sfx('buy');save();lobby()}}
 function comprarNivel(){
@@ -1984,30 +2095,36 @@ function apply(c){save=()=>{};localStorage.setItem(KEY,c.data);ses.ts=c.ts;keep(
 const gift=()=>{if(!S.owned.includes('grumete_cuenta'))S.owned.push('grumete_cuenta')};
 async function sync(){if(!on()||!ses)return;try{const c=await cloud();if(c&&c.ts>ses.ts){if(mode!=='menu')return setTimeout(sync,5000);return apply(c)}ready=true;push()}catch(e){setTimeout(sync,30000)}}
 const ERR={EMAIL_EXISTS:'Ese nombre ya está en uso.',INVALID_LOGIN_CREDENTIALS:'Nombre o contraseña incorrectos.',TOO_MANY_ATTEMPTS_TRY_LATER:'Demasiados intentos. Espera un momento.'};
-accountWindow=function(){const o=el(document.body,'div');o.id='cta';o.onkeydown=e=>e.stopPropagation();const b=el(o,'div','box');
+accountWindow=function(){const o=el(document.body,'div');o.id='cta';o.className='acc';o.setAttribute('role','dialog');o.setAttribute('aria-label','Cuenta');o.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')o.remove()};const b=el(o,'div','box');
  let msg;
- const btn=(t,fn,c)=>{const x=el(b,'button',c||'',t);x.type='button';x.onclick=fn;return x};
- const input=(ph,type,max)=>{const i=el(b,'input');i.placeholder=ph;i.type=type||'text';if(max)i.maxLength=max;return i};
+ const btn=(t,fn,c,p)=>{const x=el(p||b,'button',c||'',t);x.type='button';x.onclick=fn;return x};
+ const input=(label,type,max)=>{const l=el(b,'label','',label),f=el(l,'div','field'),i=el(f,'input');i.type=type||'text';i.autocomplete=type==='password'?'current-password':'username';if(max)i.maxLength=max;
+  if(type==='password'){const t=btn('Ver',e=>{e.preventDefault();i.type=i.type==='password'?'text':'password';t.textContent=i.type==='password'?'Ver':'Ocultar'},'',f)}return i};
+ const say=()=>{msg=el(b,'div','msg');msg.setAttribute('role','status')};
  const lock=v=>b.querySelectorAll('button').forEach(x=>x.disabled=v);
- const view=(title,text)=>{b.innerHTML='';el(b,'h2','',title);if(text)el(b,'p','',text)};
+ const view=(title,text,back)=>{b.innerHTML='';const h=el(b,'div','top');if(back)btn('‹',back,'ic',h).setAttribute('aria-label','Atrás');else el(h,'span','ic');el(h,'h2','',title);btn('✕',()=>o.remove(),'ic',h).setAttribute('aria-label','Cerrar');if(text)el(b,'p','note',text)};
  const fail=(e,def)=>{lock(false);msg.textContent=ERR[e.message]||def};
  const valid=n=>/^[A-Za-z0-9_]{3,16}$/.test(n),NAME='Usa de 3 a 16 letras, números o _',PASS='La contraseña necesita 6 caracteres o más.';
- function guest(){view('Tu cuenta');
-  if(!on()){el(b,'p','','Las cuentas estarán disponibles muy pronto.');return btn('Volver',()=>o.remove(),'alt')}
-  el(b,'p','','Crea tu cuenta y recibe una skin.');
-  const u=input('Nombre de usuario','text',16),p=input('Contraseña','password');msg=el(b,'div','msg');
+ function guest(isNew=false,typed=''){view('Cuenta');
+  if(!on())return el(b,'p','note','Las cuentas estarán disponibles muy pronto.');
+  const seg=el(b,'div','seg');for(const[n,t]of[[false,'Iniciar sesión'],[true,'Crear cuenta']])btn(t,()=>guest(n,u.value),n===isNew?'on':'',seg);
+  const u=input('Nombre de usuario','text',16),p=input('Contraseña','password');u.value=typed;say();
+  u.onkeydown=p.onkeydown=e=>{if(e.key==='Enter'&&!send.disabled)go(isNew)};
   const go=async isNew=>{const name=u.value.trim();if(!valid(name))return msg.textContent=NAME;if(p.value.length<6)return msg.textContent=PASS;
    msg.textContent='Conectando...';lock(true);
    try{await auth(isNew?'signUp':'signInWithPassword',name,p.value);const c=isNew?null:await cloud();if(c){await named();return apply(c)}
     ready=true;gift();save();await push();await named();o.remove();menu()}
    catch(e){fail(e,'No se pudo conectar. Inténtalo otra vez.')}};
-  btn('Crear cuenta',()=>go(true));btn('Iniciar sesión',()=>go(false),'alt');btn('Volver',()=>o.remove(),'alt')}
- function home(note){view(ses.name,note);
-  btn('Cambiar nombre',rename);btn('Cambiar contraseña',password);btn('Eliminar progreso',erase,'alt');
-  btn('Cerrar sesión',async()=>{await push();ses=null;ready=false;keep();o.remove()},'alt');btn('Volver',()=>o.remove(),'alt')}
- function rename(){view('Cambiar nombre','Cuesta <b>200 💎</b> · tienes '+S.gems);
-  const nu=input('Nuevo nombre','text',16),pw=input('Tu contraseña','password');msg=el(b,'div','msg');
-  btn('Cambiar · 200 💎',async()=>{const name=nu.value.trim();
+  const send=btn(isNew?'Crear cuenta':'Entrar',()=>go(isNew),'main');el(b,'p','note',isNew?'🎁 Recibes una skin de regalo':'Tu progreso se guarda en la nube')}
+ function home(note){view('Mi cuenta',note);
+  const card=el(b,'div','profile'),face=el(card,'i'),who=el(card,'div'),sp=SPR[S.skin]||SPR.p,cv=el(face,'canvas'),im=new Image();cv.width=sp.w;cv.height=sp.h;im.onload=()=>cv.getContext('2d').drawImage(im,0,0,sp.w,sp.h,0,0,sp.w,sp.h);im.src=sp.src;
+  el(who,'b','').textContent=ses.name;el(who,'small','','● Progreso en la nube');
+  const list=el(b,'div','list'),row=(t,extra,fn)=>btn(t+'<span>'+extra+'</span>',fn,'',list);
+  row('Cambiar nombre','200 💎 ›',rename);row('Cambiar contraseña','›',password);row('Cerrar sesión','›',async()=>{await push();ses=null;ready=false;keep();o.remove()});
+  btn('Eliminar progreso',erase,'danger')}
+ function rename(){view('Cambiar nombre','Cuesta 200 💎 · tienes '+S.gems,()=>home());
+  const nu=input('Nuevo nombre','text',16),pw=input('Tu contraseña','password');say();
+  btn('Cambiar nombre',async()=>{const name=nu.value.trim();
    if(S.gems<200)return msg.textContent='Te faltan '+(200-S.gems)+' gemas.';
    if(!valid(name))return msg.textContent=NAME;
    if(name.toLowerCase()===ses.name.toLowerCase())return msg.textContent='Ese ya es tu nombre.';
@@ -2017,21 +2134,21 @@ accountWindow=function(){const o=el(document.body,'div');o.id='cta';o.onkeydown=
     S.gems-=200;ses.ts=ts;keep();ready=true;save();
     try{await api(FIREBASE.databaseURL.replace(/\/$/,'')+'/saves/'+old.uid+'.json?auth='+oldToken,{method:'DELETE'});await api('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FIREBASE.apiKey,{method:'POST',body:JSON.stringify({idToken:oldToken})})}catch(e){}
     menu();home('¡Nombre cambiado!')}
-   catch(e){ses=old;exp=0;ready=true;keep();fail(e,'No se pudo cambiar. Inténtalo otra vez.')}});
-  btn('Atrás',()=>home(),'alt')}
- function password(){view('Cambiar contraseña');
-  const a=input('Contraseña actual','password'),n=input('Contraseña nueva','password');msg=el(b,'div','msg');
+   catch(e){ses=old;exp=0;ready=true;keep();fail(e,'No se pudo cambiar. Inténtalo otra vez.')}},'main');
+  }
+ function password(){view('Cambiar contraseña','',()=>home());
+  const a=input('Contraseña actual','password'),n=input('Contraseña nueva','password');say();
   btn('Guardar',async()=>{if(n.value.length<6)return msg.textContent=PASS;msg.textContent='Guardando...';lock(true);const old={...ses};
    try{await auth('signInWithPassword',old.name,a.value);ses.ts=old.ts;keep();
     const j=await api('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+FIREBASE.apiKey,{method:'POST',body:JSON.stringify({idToken:token,password:n.value,returnSecureToken:true})});
     token=j.idToken;ses.rt=j.refreshToken;keep();home('¡Contraseña cambiada!')}
-   catch(e){ses=old;exp=0;keep();fail(e,'No se pudo cambiar. Inténtalo otra vez.')}});
-  btn('Atrás',()=>home(),'alt')}
- function erase(){view('¿Eliminar progreso?','Se borra todo y no se puede deshacer.');msg=el(b,'div','msg');
+   catch(e){ses=old;exp=0;keep();fail(e,'No se pudo cambiar. Inténtalo otra vez.')}},'main');
+  }
+ function erase(){view('Eliminar progreso','Se borra todo y no se puede deshacer.',()=>home());say();
   btn('Sí, eliminar',async()=>{lock(true);clearTimeout(timer);const before=S;S=blank();gift();const ts=Date.now();
    try{await cloud({data:JSON.stringify(S),ts});ses.ts=ts;keep();save0();location.reload()}
-   catch(e){S=before;fail(e,'No se pudo borrar. Revisa tu conexión.')}});
-  btn('Atrás',()=>home(),'alt')}
+   catch(e){S=before;fail(e,'No se pudo borrar. Revisa tu conexión.')}},'main red');
+  }
  on()&&ses?home():guest()};
 // nombre del jugador sobre el personaje, solo durante la partida
 const draw2=draw;draw=function(){draw2();if(!G||mode==='menu'||!ses)return;x.setTransform(Z,0,0,Z,0,0);text(ses.name,W/2,H/2-40,9,'#fff')};
@@ -2092,7 +2209,7 @@ const LOCAL=()=>!FIREBASE.apiKey;
 const me=()=>LOCAL()?{name:'Capitán',uid:'local'}:window.ACC&&ACC.ses();
 const path=(u)=>'rooms/'+MP.code+(u?'/p/'+u:'');
 const all=()=>[...MP.mates,...MP.bots].slice(0,3);
-let es=null,esCode=null,sending=false,polling=false,lastPoll=0,shots=0,ang=0,upg=0,upName='',prevShot=0,seenPicks={},room={};
+let es=null,esCode=null,sending=0,polling=false,lastPoll=0,shots=0,ang=0,upg=0,upName='',prevShot=0,seenPicks={},room={};
 const mine=()=>{const d={n:me().name,sk:S.skin,x:0,y:0,s:++seq,t:Math.round(performance.now()),g:0};
  if(G&&mode!=='menu')Object.assign(d,{g:1,x:Math.round(G.p.x),y:Math.round(G.p.y),f:G.p.face<0?-1:1,m:G.p.moving&&mode==='play'?1:0,hp:Math.max(0,Math.round(G.p.hp/G.p.max*100)),lv:G.lv,sc:shots,sa:+ang.toFixed(2),nb:Math.min(7,G.up.n),sel:mode==='level'?1:0,ui:upg,up:upName});return d};
 // detecta disparos y mejoras elegidas para enviarlos a los demás
@@ -2100,7 +2217,7 @@ const upd9=update;update=function(dt){upd9(dt);if(!G||!MP.code)return;const s=G.
 function watchPicks(){if(!G){seenPicks={};return}const p=G.picks||{};for(const k in p)if(p[k]>(seenPicks[k]||0)){upName=k;upg++}seenPicks=Object.assign({},p)}
 function read(players){const now=performance.now(),old=new Map(MP.mates.map(m=>[m.id,m])),list=[];
  for(const[id,v]of Object.entries(players||{})){if(id===me().uid||!v)continue;let m=old.get(id)||{id,x:v.x,y:v.y,buf:[],fx:[],walk:0,shot:0,f:1};
-  if(m.s!==v.s){m.s=v.s;m.seen=now;const lag=now-v.t;m.off=m.off===undefined?lag:Math.min(lag,m.off+2);if(!v.g)m.buf=[];m.buf.push(v);if(m.buf.length>20)m.buf.shift()}
+  if(m.s===undefined||v.s>m.s||m.s-v.s>50){m.gap=m.seen?Math.min(600,(m.gap||120)*.85+(now-m.seen)*.15):120;m.s=v.s;m.seen=now;const lag=now-v.t;m.off=m.off===undefined?lag:Math.min(lag,m.off+2);if(!v.g)m.buf=[];m.buf.push(v);if(m.buf.length>20)m.buf.shift()}
   else if(now-m.seen>9000)continue;
   m.n=v.n;m.sk=SPR[v.sk]?v.sk:'p';list.push(m)}
  MP.mates=list}
@@ -2113,7 +2230,7 @@ async function listen(){if(es||!ACC.stream)return;const code=MP.code;esCode=code
    read(room)};
   s.addEventListener('put',on);s.addEventListener('patch',on);
   const drop=()=>{if(es===s){s.close();es=null}};s.onerror=drop;s.addEventListener('auth_revoked',drop);s.addEventListener('cancel',drop)}catch(e){es=null}}
-async function send(){if(sending)return;sending=true;try{await ACC.db(path(me().uid),'PUT',mine())}catch(e){}sending=false}
+async function send(){if(sending>=4)return;sending++;try{await ACC.db(path(me().uid),'PUT',mine())}catch(e){}sending--}
 async function poll(){if(polling)return;polling=true;const code=MP.code;
  try{const r=await ACC.db('rooms/'+code);if(MP.code===code){if(!r||!r.h)leave(false);else{if(!es||!es.readyState)read(r.p);if(r.start>MP.started){MP.started=r.start;if(mode==='menu'){document.getElementById('cta')?.remove();start()}}}}}catch(e){}
  polling=false}
@@ -2169,21 +2286,23 @@ const lobby9=lobby;lobby=function(){lobby9.apply(this,arguments);const p=documen
 const box=el(document.body,'div');box.id='mates';let sig='';
 setInterval(()=>{const c=mode==='menu'&&tab==='home'&&[...document.querySelectorAll('#home canvas')].filter(e=>!e.closest('#news')).sort((a,b)=>b.clientHeight-a.clientHeight)[0],list=c&&!document.getElementById('cta')?all():[];
  const r=c&&c.getBoundingClientRect(),key=list.map(m=>m.n+m.sk).join()+(r?[r.x,r.y,innerWidth].map(Math.round):'');if(key===sig)return;sig=key;box.innerHTML='';
- list.forEach((m,i)=>{const sp=SPR[m.sk],d=el(box,'div'),cv=el(d,'canvas'),im=new Image(),z=r.height/sp.h;cv.width=sp.w;cv.height=sp.h;cv.style.cssText='width:'+sp.w*z+'px;height:'+sp.h*z+'px';
-  im.onload=()=>cv.getContext('2d').drawImage(im,0,0,sp.w,sp.h,0,0,sp.w,sp.h);im.src=sp.src;el(d,'span','',m.n);
+ list.forEach((m,i)=>{const sp=SPR[m.sk],d=el(box,'div'),cv=preview(d,m.sk),z=r.height/sp.h;cv.style.cssText='width:'+sp.w*z+'px;height:'+sp.h*z+'px';
+  el(d,'span','',m.n);
   const off=Math.min(innerWidth<600?108:170,innerWidth/2-50);d.style.left=r.x+r.width/2+[off,-off,off*(innerWidth<600?1:1.8)][i]+'px';d.style.top=r.y+r.height/2+(i===2&&innerWidth<600?110:0)+'px'})},300);
 // en partida: movimiento suavizado, animaciones, disparos, vida, nivel y mejoras de cada compañero
 let clock=performance.now();
 const draw3=draw;draw=function(){draw3();const now=performance.now(),dt=Math.min(.05,(now-clock)/1000);clock=now;if(!G||mode==='menu')return;x.setTransform(Z,0,0,Z,0,0);
  for(const m of all()){const px=m.x,py=m.y;let v=null;
-  if(!m.bot){const b=m.buf,T=now-m.off-180;if(!b.length||!b[b.length-1].g)continue;
+  if(!m.bot){const b=m.buf;if(!b.length||!b[b.length-1].g)continue;
+   // reloj propio de cada compañero: avanza parejo y se ajusta poco a poco
+   const goal=now-m.off-Math.max(150,Math.min(450,(m.gap||120)*1.5+50));m.T=m.T===undefined||Math.abs(goal-m.T)>700?goal:m.T+dt*1000+(goal-m.T)*.05;const T=m.T;
    let i=b.length-1;while(i>0&&b[i].t>T)i--;const A=b[i],B=b[i+1];v=A;
-   if(B){const q=Math.max(0,Math.min(1,(T-A.t)/(B.t-A.t||1)));m.x=A.x+(B.x-A.x)*q;m.y=A.y+(B.y-A.y)*q}else{m.x=A.x;m.y=A.y}
-   m.f=v.f||1;
+   if(B){const q=Math.max(0,Math.min(1,(T-A.t)/(B.t-A.t||1)));m.x=A.x+(B.x-A.x)*q;m.y=A.y+(B.y-A.y)*q}else{const P=b[i-1],e=P&&A.m?Math.max(0,Math.min(220,T-A.t))/(A.t-P.t||1):0;m.x=A.x+(P?(A.x-P.x)*e:0);m.y=A.y+(P?(A.y-P.y)*e:0)}
+   if(!v.m||v.sc!==m.sc)m.f=v.f||1;
    if(m.sc===undefined)m.sc=v.sc;if(v.sc>m.sc){m.sc=v.sc;m.shot=.22;const k=ammoKey(m.sk);for(let j=0;j<v.nb;j++){const a=v.sa+j*.18;m.fx.push({x:m.x,y:m.y-6,vx:Math.cos(a)*240,vy:Math.sin(a)*240,t:.8,c:AMMO[k]?AMMO[k].trail[0]:'#e8e2d4'})}}
    if(m.ui===undefined)m.ui=v.ui;if(v.ui>m.ui){m.ui=v.ui;m.note=v.up;m.noteT=3}}
   else if(Math.abs(m.x-px)>.1)m.f=m.x>px?1:-1;
-  const moving=v?v.m:Math.hypot(m.x-px,m.y-py)>.4;m.walk=(m.walk||0)+(moving?dt*9:0);m.shot=Math.max(0,(m.shot||0)-dt);
+  const speed=px===undefined?0:Math.hypot(m.x-px,m.y-py)/(dt||1);m.hold=speed>12?.18:Math.max(0,(m.hold||0)-dt);const moving=m.hold>0;if(v&&Math.abs(m.x-px)>.3)m.f=m.x>px?1:-1;m.walk=(m.walk||0)+(moving?dt*9:0);m.shot=Math.max(0,(m.shot||0)-dt);
   const sx=W/2+m.x-G.p.x,sy=H/2+m.y-G.p.y;
   for(const s of m.fx||[]){s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;const bx=W/2+s.x-G.p.x,by=H/2+s.y-G.p.y;circle(bx,by,5,'#22141e');circle(bx,by,3,s.c)}
   if(m.fx)m.fx=m.fx.filter(s=>s.t>0);
@@ -2219,4 +2338,169 @@ addEventListener('pagehide',()=>leave());
 .mpw button.alt,.mpw button.ic{background:#fff3d2!important;color:#4a2a12!important;border:2px solid #6b3f1c!important}
 .mpw .slot.on{color:#fff}
 </style>
+<style>
+#cta.acc{background:rgba(5,10,20,.78)!important;backdrop-filter:blur(6px)}
+#cta.acc .box{width:min(380px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;padding:18px 20px 22px!important;display:flex;flex-direction:column;gap:12px;text-align:left;background:linear-gradient(#172338,#0e1626)!important;color:#e9edf5!important;border:1px solid #c9a24d!important;border-radius:18px!important;box-shadow:0 24px 70px #000a,inset 0 1px 0 #ffffff14!important;font-family:'DM Sans',system-ui,sans-serif}
+.acc .box>*{flex-shrink:0}
+.acc .top{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #c9a24d44;padding-bottom:10px}
+.acc h2{margin:0!important;flex:1;text-align:center;font:700 19px Cinzel,Georgia,serif!important;color:#f3d98b!important;letter-spacing:.04em;text-shadow:none!important}
+.acc button{margin:0!important;width:100%;min-height:44px;border-radius:10px!important;font:700 14px 'DM Sans',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:.02em;cursor:pointer;box-shadow:none!important;text-shadow:none!important;background:transparent!important;color:#e9edf5!important;border:1px solid #33415c!important}
+.acc button.ic{width:34px;min-height:34px;padding:0;flex:none;border-color:transparent!important;color:#9aa8c2!important;font-size:18px!important}
+.acc span.ic{width:34px;flex:none}
+.acc button.main{background:linear-gradient(#e9c46a,#b98a2e)!important;color:#1b1204!important;border-color:#f6dc97!important}
+.acc button:focus-visible{outline:2px solid #7fc4ff;outline-offset:2px}
+.acc button:disabled{opacity:.5;cursor:wait}
+.acc .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0006;border-radius:12px;padding:4px}
+.acc .seg button{min-height:36px;border-color:transparent!important;color:#9aa8c2!important}
+.acc .seg button.on{background:#24344f!important;color:#f3d98b!important}
+.acc label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#9aa8c2}
+.acc .field{display:flex;align-items:center;background:#0a111e;border:1px solid #33415c;border-radius:10px}
+.acc .field:focus-within{border-color:#c9a24d}
+.acc input{flex:1;min-width:0;width:100%;margin:0!important;padding:12px!important;background:transparent!important;border:0!important;outline:0;color:#fff!important;font-size:15px!important;text-align:left!important}
+.acc .field button{width:auto;min-height:36px;padding:0 10px;border:0!important;color:#9aa8c2!important;font-size:12px!important}
+.acc .note{margin:0;text-align:center;font-size:12px;color:#9aa8c2}
+.acc .msg{text-align:center;font-size:13px;color:#ffb4a8!important}.acc .msg:empty{display:none}
+.acc .profile{display:flex;align-items:center;gap:14px;background:#0006;border:1px solid #33415c;border-radius:14px;padding:12px}
+.acc .profile i{width:58px;height:58px;border-radius:50%;border:2px solid #c9a24d;background:#1d2b45;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.acc .profile canvas{height:48px;width:auto;image-rendering:pixelated}
+.acc .profile b{display:block;font-size:18px;word-break:break-all}.acc .profile small{color:#8fd694;font-size:12px}
+.acc .list{display:flex;flex-direction:column;border:1px solid #33415c;border-radius:12px;overflow:hidden}
+.acc .list button{display:flex;justify-content:space-between;align-items:center;padding:0 14px;border:0!important;border-radius:0!important;min-height:50px}
+.acc .list button+button{border-top:1px solid #33415c!important}
+.acc .list button:hover{background:#ffffff0d!important}
+.acc .list span{color:#9aa8c2;font-weight:500}
+.acc button.danger{border-color:transparent!important;color:#ff8f85!important;min-height:34px;font-size:12px!important}
+.acc button.main.red{background:#b4332b!important;color:#fff!important;border-color:#e0665d!important}
+</style>
+<style>
+#psp-btn{position:relative;width:44px!important;min-width:44px;height:44px!important;box-sizing:border-box;flex:none;margin:0 6px 0 auto;padding:0;border-radius:50%!important;border:3px solid #f0c35c!important;background:#5a1620!important;font-size:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+#top #psp-btn+.cur{margin-left:0}
+#psp-btn canvas,.psp-ico canvas{width:100%;height:100%;object-fit:cover;object-position:top;image-rendering:pixelated}
+#psp{position:fixed;inset:0;z-index:30;background:#05080fcc;display:flex;align-items:center;justify-content:center;padding:10px}
+#psp .book{width:min(390px,100%);max-height:92vh;overflow:auto;box-sizing:border-box;background:linear-gradient(160deg,#6d1b27,#3d0d16);border:2px solid #e0b45a;border-radius:18px;padding:14px;color:#ffeec4;font-family:'DM Sans',sans-serif;box-shadow:0 24px 60px #000a}
+#psp header{display:flex;justify-content:space-between;align-items:center;font:700 20px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#f3d98b}
+#psp button{margin:0;cursor:pointer}
+#psp .x{width:34px!important;height:34px;padding:0!important;flex:none;line-height:1;border-radius:50%;border:1px solid #e0b45a;background:none;color:#ffeec4}
+#psp .id{display:flex;gap:14px;align-items:center;background:#f6e7c1;color:#3a2009;border-radius:12px;padding:12px;margin:10px 0}
+#psp .id .psp-ico{width:86px;height:86px;font-size:48px;border-radius:12px}
+.psp-ico{display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle,#3b6e96,#14293f)}
+#psp .id b{display:block;font-size:19px;word-break:break-all}#psp .id small{display:block;font-size:11px;text-transform:uppercase;opacity:.7;margin-top:5px}
+#psp .id strong{font-size:24px;line-height:1.1}
+#psp .pass{font-size:13px;margin-bottom:10px}#psp .pass i{display:block;height:8px;background:#0007;border-radius:9px;overflow:hidden;margin-top:5px}#psp .pass i u{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#ff9a2a)}
+#psp h4{margin:12px 0 7px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f3d98b}
+#psp .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#psp .grid button{aspect-ratio:1;padding:0;border:2px solid #ffffff2e;border-radius:12px;font-size:32px;position:relative}
+#psp .grid button.sel{border-color:#7dff8a;box-shadow:0 0 10px #7dff8a}
+#psp .grid button.lock canvas{filter:grayscale(1) brightness(.45)}
+#psp .grid button.lock::after{content:'🔒';position:absolute;right:3px;bottom:2px;font-size:15px}
+#psp .hint{min-height:18px;font-size:12px;text-align:center;margin:8px 0 0}
+.pico{width:56px;height:56px;border-radius:10px;margin:auto}
+#yt #psp-btn{margin:0;width:58px!important;min-width:58px;height:58px!important;border-radius:16px!important;box-shadow:0 4px 0 #0006}
+#yt:has(#psp-btn){top:calc(42% - 68px)}
+.tcard .picon{margin:6px auto 0;width:fit-content;padding:3px 10px;border-radius:99px;background:#5a1620;color:#ffe7a8;font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px;line-height:1.15;text-align:left}
+.tcard .picon canvas{width:32px!important;height:32px!important;flex:none;object-fit:cover;image-rendering:pixelated;border-radius:8px;background:radial-gradient(circle,#3b6e96,#14293f)}
+</style>
+<script>
+// ===== Pasaporte del pirata =====
+(()=>{
+const BASE=['⚓','🏴‍☠️','🦜','🧭','🗺️','🐙','🦈','💰','⚔️','🐚'];
+const legend=()=>SKINS.filter(s=>s[2]==='Legendario'&&(SINCE[s[0]]||1)<=seasonNow());
+function paint(box,v){box.textContent='';if(PIX[v]||!SPR[v]){pixIcon(box,PIX[v]?v:BASE[0]);return}
+ const sp=SPR[v],c=el(box,'canvas'),im=new Image(),h=Math.round(sp.h*.75);c.width=sp.w;c.height=h;im.onload=()=>c.getContext('2d').drawImage(im,8*sp.w,0,sp.w,h,0,0,sp.w,h);im.src=sp.src}
+const APODOS=[['Sin sobrenombre',0],['Alma ardiente',9],['Corazón volcánico',23]];
+const apodo=()=>{const v=APODOS.find(a=>a[0]===S.apodo);if(v&&seasonNow()>=4&&((S.apodos||[]).includes(v[0])||passLv()>=v[1]))return v[0];return Object.entries(window.APODOS_EPICOS||{}).some(([id,name])=>name===S.apodo&&S.owned.includes(id))?S.apodo:'Sin sobrenombre'};
+const icono=()=>BASE.includes(S.icono)||(S.icons||[]).includes(S.icono)||S.owned.includes(S.icono)?S.icono:BASE[0];
+// nivel general: suma de los niveles alcanzados en todos los pases
+const general=()=>Object.entries(S.stash||{}).reduce((a,[n,t])=>a+(+n===S.season?0:Math.min(30,Math.floor((t.xp||0)/100))),passLv());
+function open(){syncSeason();document.getElementById('psp')?.remove();const o=el(document.body,'div');o.id='psp';o.setAttribute('role','dialog');o.setAttribute('aria-label','Pasaporte');o.onclick=e=>{if(e.target===o)o.remove()};o.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')o.remove()};
+ const b=el(o,'div','book'),h=el(b,'header','','<span>Pasaporte</span>'),x=el(h,'button','x','✕');x.onclick=()=>o.remove();x.setAttribute('aria-label','Cerrar');x.focus();
+ const id=el(b,'div','id'),photo=el(id,'div','psp-ico'),d=el(id,'div');paint(photo,icono());
+ el(d,'b').textContent=window.ACC?.ses?.()?.name||'Capitán';el(d,'div','apodo-vista',apodo()==='Sin sobrenombre'?'✦ Sin sobrenombre':'✦ '+apodo());el(d,'small','','Nivel general');el(d,'strong','',general());
+ const lv=passLv();el(b,'div','pass','Pase actual · '+SEASONS[S.season].name+' · <b>nivel '+lv+'/30</b><i><u style="width:'+(lv>=30?100:S.xp%100)+'%"></u></i>');
+ const tabs=el(b,'div','psp-tabs'),iconTab=el(tabs,'button','activo','🎨 Iconos'),nickTab=el(tabs,'button','','🏷️ Sobrenombres');
+ iconTab.type=nickTab.type='button';const iconsPane=el(b,'div','psp-panel'),nickPane=el(b,'div','psp-panel');nickPane.hidden=true;
+ const switchTab=nick=>{iconsPane.hidden=nick;nickPane.hidden=!nick;iconTab.classList.toggle('activo',!nick);nickTab.classList.toggle('activo',nick)};
+ iconTab.onclick=()=>switchTab(false);nickTab.onclick=()=>switchTab(true);
+ el(nickPane,'h4','','Sobrenombres · Temporada 4');
+ const nickGrid=el(nickPane,'div','nick-grid');
+ for(const [name,level] of APODOS){const has=level===0||(seasonNow()>=4&&((S.apodos||[]).includes(name)||passLv()>=level));if(!has)continue;const btn=el(nickGrid,'button','nick-choice'+(apodo()===name?' elegido':'')+(has?'':' bloqueado'));btn.type='button';btn.disabled=!has;
+  el(btn,'b','',name);el(btn,'small','',level===0?'Disponible':has?'Desbloqueado':'🔒 Nivel '+level+' · Temporada 4');
+  btn.onclick=()=>{S.apodo=name;save();open();document.querySelector('#psp .psp-tabs button:nth-child(2)')?.click()};}
+ for(const [id,name] of Object.entries(window.APODOS_EPICOS||{})){if(!S.owned.includes(id))continue;const btn=el(nickGrid,'button','nick-choice'+(apodo()===name?' elegido':''));btn.type='button';el(btn,'b','',name);el(btn,'small','','Incluido con '+(SKINS.find(k=>k[0]===id)||[])[1]);btn.onclick=()=>{S.apodo=name;save();open();document.querySelector('#psp .psp-tabs button:nth-child(2)')?.click()}}
+const grid=title=>{el(iconsPane,'h4','',title);return el(iconsPane,'div','grid')},free=grid('Iconos gratis'),mias=legend().filter(s=>S.owned.includes(s[0])),paid=mias.length?grid('Iconos de tus skins legendarias'):null,hint=el(iconsPane,'p','hint');hint.setAttribute('role','status');
+ const item=(g,v,name,has,t)=>{const k=el(g,'button','psp-ico'+(icono()===v?' sel':'')+(has?'':' lock'));k.type='button';k.title=name;k.setAttribute('aria-label',name+(has?'':', bloqueado'));paint(k,v);
+  k.onclick=()=>{if(has){S.icono=v;save();sfx('click');button();open()}else if(t){hint.textContent='«'+name+'» se gana en el Pase de la temporada '+t+'.'}else{hint.textContent='Compra la skin legendaria «'+name+'» para usar este icono. ';const t=el(hint,'button','','Ir a la Tienda');t.onclick=()=>{o.remove();tab='shop';lobby()}}}};
+ BASE.forEach((v,i)=>item(free,v,'Icono '+(i+1),true));
+ for(const s of mias)item(paid,s[0],s[1],true);
+ const ex=Object.keys(ICN).filter(k=>(S.icons||[]).includes(k));if(ex.length){const g=grid('Tus iconos del pase');for(const k of ex)item(g,k,ICN[k][0],true)}}
+function button(){if(seasonNow()<3){document.getElementById('psp-btn')?.remove();document.getElementById('psp')?.remove();return}const top=document.querySelector('#yt .acc')||document.querySelector('#top .cur');if(!top)return;let k=document.getElementById('psp-btn');if(!k){k=document.createElement('button');k.id='psp-btn';k.type='button';k.title='Pasaporte';k.setAttribute('aria-label','Pasaporte');k.onclick=open}if(k.nextSibling!==top)top.before(k);
+ if(k.dataset.v!==icono()){k.dataset.v=icono();paint(k,icono())}}
+const lobby7=lobby;lobby=function(){lobby7.apply(this,arguments);button()};
+button();
+})();
+</script>
+<style id="tutorial">
+#tuto{position:fixed;inset:0;z-index:998;font-family:'DM Sans',system-ui,sans-serif}
+#tuto .foco{position:fixed;border:3px solid #ffd23f;border-radius:14px;box-shadow:0 0 0 200vmax #000b;pointer-events:none;box-sizing:border-box}
+#tuto .foco.no{left:50%;top:50%;width:0;height:0;border:0}
+#tuto .card{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(380px,92vw);max-height:60vh;overflow:auto;box-sizing:border-box;padding:14px 16px;background:#1b120c;border:3px solid #b98a45;border-radius:16px;color:#ffe7a8;text-align:center}
+#tuto .card.arriba{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+#tuto h3{margin:0 0 6px;font:700 19px Cinzel,Georgia,serif}
+#tuto p{margin:0 0 10px;font-size:14px;line-height:1.4;color:#fff;text-transform:none}
+#tuto small{display:block;margin-bottom:6px;opacity:.7}
+#tuto .row{display:flex;gap:8px}
+#tuto button{flex:1;width:auto;margin:0;padding:9px;border-radius:10px;border:2px solid #b98a45;background:transparent;color:#ffe7a8;font:700 14px inherit;cursor:pointer}
+#tuto button.ok{background:#c4161c;color:#fff}
+#cine.galeria{justify-content:flex-start;gap:10px}
+#cine.galeria header{display:flex;align-items:center;justify-content:space-between;width:min(720px,100%);border-bottom:2px solid #b98a45;padding-bottom:8px}
+#cine.galeria h2{margin:0;font:700 24px Cinzel,Georgia,serif}
+#cine.galeria .x{width:38px;height:38px;margin:0;padding:0;border-radius:50%;background:#c4161c;border:0;color:#fff;cursor:pointer}
+#cine.galeria .lista{width:min(720px,100%);text-align:left}
+#cine.galeria h3{margin:14px 0 8px;font:700 16px Cinzel,Georgia,serif}
+#cine.galeria .fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#cine.galeria .clip{position:relative;display:block;width:100%;margin:0;padding:0;overflow:hidden;background:#1b120c;border:3px solid #b98a45;border-radius:12px;color:#ffe7a8;font:700 13px sans-serif;cursor:pointer}
+#cine.galeria .clip canvas{display:block;width:100%;border:0;border-radius:0}
+#cine.galeria .clip i{position:absolute;right:6px;top:6px;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#c4161c;color:#fff;font-style:normal}
+#cine.galeria .clip span{display:block;padding:7px}
+#cine.galeria .clip:hover,#cine.galeria .clip:focus-visible{border-color:#ffd23f;outline:none}
+</style>
+<script>
+// ===== Tutoriales (cada uno sale una sola vez) =====
+(()=>{
+// pasos: [título, texto, elemento que se resalta]
+const TUT=[
+ {id:'inicio',si:()=>tab==='home',pasos:[
+  ['¡Bienvenido a bordo!','Te enseño lo básico del lobby y del juego.'],
+  ['Las pestañas','Aquí cambias entre Jugar, Tienda, Casillero, Misiones, Pase y Datos.','#tabs'],
+  ['Accesos rápidos','Recompensa diaria, música, efectos y cinemáticas.','#dock'],
+  ['A jugar','Toca este botón para empezar una partida.','#play'],
+  ['Moverte y atacar','Muévete con el teclado o arrastrando el dedo. Atacas automáticamente.'],
+  ['Sobrevive','Sube de nivel, hazte más fuerte y derrota al jefe gigante.']]},
+ {id:'fondos',si:()=>tab==='home'&&seasonNow()>=2,pasos:[
+  ['Nuevo: fondos','Los fondos cambian el escenario. Elige aquí entre los que tienes.','#fondos-ic'],
+  ['Consigue más','Puedes comprar más fondos en la Tienda.','#tabs']]},
+ {id:'pasaporte',si:()=>tab==='home'&&seasonNow()>=3,pasos:[
+  ['Nuevo: Pasaporte del pirata','Aquí ves tu nivel general y eliges tu icono.','#psp-btn'],
+  ['Más iconos','Gana iconos exclusivos en el Pase o compra skins legendarias.','#tabs']]},
+ {id:'t4',si:()=>tab==='home'&&seasonNow()>=4,pasos:[
+  ['Temporada 4: Fire','El gólem y el cangrejo son mini jefes que te cortan el paso hacia Fire.']]},
+ {id:'shop',si:()=>tab==='shop',pasos:[['La Tienda','Compra skins con tus monedas y gemas. Rotan cada 5 días.']]},
+ {id:'locker',si:()=>tab==='locker',pasos:[['El Casillero','Aquí eliges la skin que vas a usar entre las que tienes.']]},
+ {id:'mis',si:()=>tab==='mis',pasos:[['Misiones','Complétalas y cobra gemas y 50 XP del pase.']]},
+ {id:'pass',si:()=>tab==='pass',pasos:[['Pase de batalla','Cada 100 XP subes un nivel. Toca Cobrar para recibir cada premio.']]}
+];
+const libre=()=>mode==='menu'&&!cineOpen&&!$('tuto')&&!$('cine')&&!$('intro')&&!$('psp')&&!$('cta')&&!$('ytw')&&$('tabs').getClientRects().length;
+function abrir(t){const o=el(document.body,'div');o.id='tuto';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.onkeydown=e=>e.stopPropagation();
+ const foco=el(o,'div','foco'),card=el(o,'div','card');let i=0;
+ const fin=()=>{S.tut={...S.tut,[t.id]:1};save();o.remove()};
+ function paso(){const[tit,txt,sel]=t.pasos[i],n=sel&&document.querySelector(sel),r=n&&n.getClientRects()[0];
+  foco.className='foco'+(r?'':' no');foco.style.cssText=r?'left:'+(r.left-5)+'px;top:'+(r.top-5)+'px;width:'+(r.width+10)+'px;height:'+(r.height+10)+'px':'';
+  card.className='card'+(r&&r.top+r.height/2>innerHeight/2?' arriba':'');card.textContent='';
+  el(card,'h3','',tit);el(card,'p','',txt);if(t.pasos.length>1)el(card,'small','',(i+1)+' de '+t.pasos.length);
+  const row=el(card,'div','row');if(i<t.pasos.length-1)el(row,'button','','Saltar').onclick=fin;
+  const ok=el(row,'button','ok',i<t.pasos.length-1?'Siguiente':'¡Entendido!');ok.onclick=()=>{sfx('click');if(++i<t.pasos.length)paso();else fin()};ok.focus({preventScroll:true})}
+ paso()}
+setInterval(()=>{if(!libre())return;const t=TUT.find(t=>!(S.tut&&S.tut[t.id])&&t.si());if(t)abrir(t)},600);
+})();
+</script>
 </body></html>
