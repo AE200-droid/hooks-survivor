@@ -1,0 +1,27 @@
+name: Validar Hooks Survivor
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar existencia y tamaño de index.html
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "Error: No se encontró index.html"
+            exit 1
+          fi
+          SIZE=$(wc -c < index.html)
+          echo "Tamaño de index.html: $SIZE bytes"
+          if [ "$SIZE" -lt 1000 ]; then
+            echo "Error: index.html parece estar incompleto"
+            exit 1
+          fi
