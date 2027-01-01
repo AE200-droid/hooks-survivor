@@ -1,0 +1,26 @@
+{
+  "name": "hooks-survivor",
+  "version": "1.0.0",
+  "description": "Hooks Survivor",
+  "author": "Hooks Survivor",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "38.2.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "game.hookssurvivor.app",
+    "productName": "Hooks Survivor",
+    "files": [
+      "main.js",
+      "index.html",
+      "TERMINOS.md"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "HooksSurvivor.exe"
+    }
+  }
+}
